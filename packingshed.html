@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chislett Farms Packing Shed Module</title>
+<style>
+:root{--g:#2D6A2D;--o:#E8541A;--a:#F5A623;--bg:#1a3a1a;--card:#234a23;--ink:#fff;--soft:#d9ead9;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;min-height:100vh}
+header{background:#fff;border-bottom:4px solid var(--o);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#1a3a1a;font-weight:800;line-height:1.1;letter-spacing:.5px}
+.band{background:var(--o);color:#fff;text-align:center;font-weight:700;padding:6px 16px;font-size:.95rem;letter-spacing:.5px}
+.langs{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.langs button{background:#f1f5f1;border:2px solid var(--g);color:#1a3a1a;border-radius:20px;padding:6px 10px;font-size:.85rem;font-weight:600;cursor:pointer}
+.langs button:hover,.langs button.on{background:var(--g);color:#fff}
+.prog{height:6px;background:#0f240f}.prog div{height:100%;width:0;background:var(--a);transition:width .3s}
+main{max-width:860px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 110px max(16px,env(safe-area-inset-right,0px))}
+.scene{display:none}.scene.active{display:block;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.num{color:var(--a);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);margin:.2em 0 .4em;line-height:1.15;text-wrap:balance}
+h2{font-size:1.15rem;margin:1.1em 0 .4em;color:var(--a)}
+p{margin:.5em 0;color:var(--soft)}
+.art{background:var(--card);border-radius:14px;padding:12px;margin:12px 0;display:flex;justify-content:center}
+.art svg{max-width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.box{background:var(--card);border-radius:12px;padding:14px;border-left:6px solid var(--g);min-width:0}
+.box.no{border-left-color:var(--red)}.box.yes{border-left-color:#4caf50}.box.warn{border-left-color:var(--a)}
+.box h3{margin:0 0 6px;font-size:1.05rem}
+.box.no h3{color:#ff8a7a}.box.yes h3{color:#9be59b}.box.warn h3{color:var(--a)}
+ul{margin:.3em 0;padding-left:1.2em}li{margin:.35em 0;color:var(--soft)}
+.big{background:var(--o);color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;margin:12px 0}
+.big p{color:#fff;margin:0}
+.signs{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.sign{width:130px;height:130px;border-radius:50%;background:#fff;border:12px solid var(--red);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#111;font-weight:900;text-align:center}
+.sign b{font-size:2.6rem;line-height:1}.sign small{font-size:.9rem}
+.sign.ok{border-color:#2D6A2D}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.person{background:#fff;color:#1a3a1a;border-radius:12px;padding:12px;text-align:center;font-weight:700;border-top:5px solid #c0392b}
+.person span{display:block;font-weight:500;font-size:.85rem;color:#444}
+.check label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;color:#fff}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--o);flex:none}
+.cta{display:inline-block;background:var(--o);color:#fff;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:800;font-size:1.05rem;margin-top:10px}
+.cta.off{background:#666;pointer-events:none;opacity:.6}
+.exp{background:transparent;border:2px solid var(--a);color:var(--a);border-radius:20px;padding:6px 14px;cursor:pointer;font-weight:600;margin-top:14px}
+nav.ctl{position:fixed;left:0;right:0;bottom:0;background:#0f240f;border-top:2px solid var(--g);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:10px;justify-content:space-between}
+nav.ctl button{background:var(--o);color:#fff;border:0;border-radius:24px;padding:12px 24px;font-weight:800;font-size:1rem;cursor:pointer}
+nav.ctl button:disabled{background:#555;opacity:.6;cursor:default}
+nav.ctl button.back{background:transparent;border:2px solid var(--soft);color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1}
+.dots i{width:10px;height:10px;border-radius:50%;background:#3d6b3d;display:block;cursor:pointer}
+.dots i.on{background:var(--a);transform:scale(1.3)}
+#ov{display:none;position:fixed;inset:0;background:rgba(10,25,10,.97);z-index:50;overflow:auto;padding:20px max(16px,env(safe-area-inset-left,0px))}
+#ov.show{display:block}
+#ov .in{max-width:760px;margin:0 auto}
+#ov pre{white-space:pre-wrap;font-family:inherit;font-size:1.05rem;line-height:1.6;color:#fff}
+#ov .x{background:var(--o);color:#fff;border:0;border-radius:20px;padding:8px 18px;font-weight:700;cursor:pointer;margin-bottom:12px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@media(max-width:560px){.dots{display:none}nav.ctl button{padding:12px 18px}.langs{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.scene.active{animation:none}.prog div{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">
+  <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#E8541A"/><circle cx="23" cy="23" r="15" fill="#F5A623"/><path d="M23 8v30M8 23h30M12.4 12.4l21.2 21.2M33.6 12.4L12.4 33.6" stroke="#fff" stroke-width="1.6"/><path d="M23 4c5 0 9 3 11 6-5 0-9-2-11-6z" fill="#2D6A2D"/></svg>
+  <div>CHISLETT<br>FARMS</div>
+ </div>
+ <div class="langs" id="langs">
+  <button data-l="en" class="on">🇦🇺 English</button>
+  <button data-l="vi">🇻🇳 Tiếng Việt</button>
+  <button data-l="ms">🇲🇾 Bahasa Melayu</button>
+  <button data-l="id">🇮🇩 Bahasa Indonesia</button>
+  <button data-l="sm">🇼🇸 Gagana Samoa</button>
+ </div>
+</header>
+<div class="band">PACKING SHED MODULE: for Chislett Farms Packing Shed staff</div>
+<div class="prog"><div id="bar"></div></div>
+
+<main>
+
+<section class="scene active" id="s1">
+ <div class="num">Scene 1 of 13</div>
+ <h1>Welcome to the Chislett Farms Packing Shed</h1>
+ <div class="art"><svg width="420" height="170" viewBox="0 0 420 170" aria-hidden="true"><rect width="420" height="170" rx="12" fill="#2d6a2d"/><rect x="20" y="30" width="380" height="110" fill="#e9efe9"/><rect x="20" y="20" width="380" height="14" fill="#E8541A"/><rect x="40" y="110" width="260" height="16" fill="#555"/><circle cx="60" cy="118" r="6" fill="#999"/><circle cx="280" cy="118" r="6" fill="#999"/><g fill="#F5A623"><circle cx="80" cy="100" r="10"/><circle cx="130" cy="100" r="10"/><circle cx="180" cy="100" r="10"/><circle cx="230" cy="100" r="10"/></g><rect x="320" y="90" width="60" height="50" fill="#c8a165"/><rect x="326" y="96" width="48" height="12" fill="#a9854d"/><circle cx="350" cy="62" r="10" fill="#f1c9a0"/><rect x="340" y="72" width="20" height="30" rx="4" fill="#E8541A"/></svg></div>
+ <p>This module is for people who work in the packing shed. The packing shed handles citrus only.</p>
+ <p>It covers the extra rules that keep you safe and keep our fruit clean.</p>
+ <div class="box warn"><h3>Before you start</h3><ul>
+  <li>Complete the Chislett Farms Staff Induction first.</li>
+  <li>Read each page. Use the language buttons at the top if you need.</li>
+  <li>If you are unsure about a task or a safety rule, please ask. You will never get in trouble for asking.</li></ul></div>
+ <button class="exp" data-ex="1">Export Scene</button>
+</section>
+
+<section class="scene" id="s2">
+ <div class="num">Scene 2 of 13</div>
+ <h1>Fit for work</h1>
+ <p>You must be well, rested and clear headed to work safely around machines, forklifts and food.</p>
+ <div class="big"><p>Do NOT come to work if you are sick. Send a message to Ally.</p></div>
+ <div class="grid">
+  <div class="box no"><h3>Do NOT come to work if you are</h3><ul><li>Unwell</li><li>Tired</li><li>Under the influence of alcohol or drugs. You are a danger to yourself and others.</li></ul></div>
+  <div class="box warn"><h3>Zero alcohol and drug policy</h3><p>Chislett Farms has a zero alcohol and drug policy. You must follow it.</p></div>
+ </div>
+ <div class="box yes"><h3>ALWAYS look after yourself</h3><ul>
+  <li>Present fit for work</li>
+  <li>Get plenty of sleep and keep good sleep patterns</li>
+  <li>Keep hydrated. Drink plenty of water</li>
+  <li>Keep a healthy diet and exercise regularly</li>
+  <li>Take regular breaks if you work long hours, so you do not get too tired</li></ul></div>
+ <div class="box warn"><h3>Tell your supervisor</h3><ul>
+  <li>If you have a medical concern that could affect your ability to work safely, for example medication or stress.</li>
+  <li>If your prescription medicine can make you drowsy, tell your supervisor. You can be given other tasks.</li></ul></div>
+ <button class="exp" data-ex="2">Export Scene</button>
+</section>
+
+<section class="scene" id="s3">
+ <div class="num">Scene 3 of 13</div>
+ <h1>Personal hygiene</h1>
+ <div class="art"><svg width="360" height="150" viewBox="0 0 360 150" aria-hidden="true"><rect width="360" height="150" rx="12" fill="#2d6a2d"/><path d="M60 100c0-30 10-50 25-50s25 20 25 50z" fill="#cfe8f5"/><circle cx="85" cy="40" r="9" fill="#fff"/><circle cx="130" cy="30" r="6" fill="#fff"/><circle cx="60" cy="30" r="5" fill="#fff"/><rect x="200" y="50" width="100" height="60" rx="8" fill="#fff"/><rect x="215" y="62" width="70" height="36" rx="5" fill="#f1c9a0"/><rect x="240" y="62" width="20" height="36" fill="#fff"/></svg></div>
+ <p>You work in a citrus packing shed. Personal hygiene is very important.</p>
+ <div class="grid">
+  <div class="box yes"><h3>Wash your hands after</h3><ul><li>Going to the toilet</li><li>Eating</li><li>Smoking</li><li>Vaping</li></ul></div>
+  <div class="box yes"><h3>Cuts on your hands</h3><p>Any cut on your hands MUST be covered with a bandage.</p></div>
+  <div class="box yes"><h3>Clean boots</h3><p>Your boots must be clean when you come to work. No dirt on the soles.</p></div>
+  <div class="box yes"><h3>Look clean</h3><p>You MUST present in a clean manner when you come to work.</p></div>
+ </div>
+ <div class="big"><p>If you are sick, DO NOT COME TO WORK.</p></div>
+ <button class="exp" data-ex="3">Export Scene</button>
+</section>
+
+<section class="scene" id="s4">
+ <div class="num">Scene 4 of 13</div>
+ <h1>Clothing and PPE</h1>
+ <div class="grid">
+  <div class="box no"><h3>DO NOT wear</h3><ul>
+   <li>Jewellery such as neck chains and bracelets. It could fall into the packing line.</li>
+   <li>Loose clothing that could get caught in machinery</li></ul></div>
+  <div class="box yes"><h3>ALWAYS</h3><ul>
+   <li>Tie long hair up</li>
+   <li>Wear closed work boots</li>
+   <li>Remove any loose jewellery</li></ul></div>
+ </div>
+ <h2>PPE is issued for your protection</h2>
+ <div class="big"><p>If PPE is issued to you, IT MUST BE USED.</p></div>
+ <ul>
+  <li>You will be shown how to use your PPE correctly.</li>
+  <li>PPE may protect your hearing, your sight and your visibility.</li>
+  <li>If your PPE is damaged or lost, ASK for a replacement.</li>
+  <li>Tell your supervisor if you have a health issue that needs extra PPE, or ask for other duties.</li>
+ </ul>
+ <button class="exp" data-ex="4">Export Scene</button>
+</section>
+
+<section class="scene" id="s5">
+ <div class="num">Scene 5 of 13</div>
+ <h1>No glass, food or bags</h1>
+ <div class="art"><svg width="420" height="130" viewBox="0 0 420 130" aria-hidden="true"><rect width="420" height="130" rx="12" fill="#2d6a2d"/>
+  <g><circle cx="80" cy="65" r="42" fill="#fff" stroke="#c0392b" stroke-width="9"/><path d="M68 40h24l-4 22v26h-16V62z" fill="#9ad" /><path d="M45 100L115 30" stroke="#c0392b" stroke-width="9"/></g>
+  <g><circle cx="210" cy="65" r="42" fill="#fff" stroke="#c0392b" stroke-width="9"/><circle cx="210" cy="68" r="16" fill="#E8541A"/><rect x="205" y="42" width="10" height="10" fill="#2D6A2D"/><path d="M175 100L245 30" stroke="#c0392b" stroke-width="9"/></g>
+  <g><circle cx="340" cy="65" r="42" fill="#fff" stroke="#c0392b" stroke-width="9"/><rect x="318" y="55" width="44" height="32" rx="4" fill="#555"/><path d="M328 55c0-14 24-14 24 0" fill="none" stroke="#555" stroke-width="5"/><path d="M305 100L375 30" stroke="#c0392b" stroke-width="9"/></g></svg></div>
+ <p>As a packer of citrus, the Directors of Chislett Farms ask that workers do not bring any glass containers into the workplace.</p>
+ <div class="grid">
+  <div class="box no"><h3>DO NOT bring into the packing shed</h3><ul><li>Glass</li><li>Food items or food containers</li><li>Bags of any kind</li></ul></div>
+  <div class="box yes"><h3>Keep your things in</h3><ul><li>The lunch room</li><li>The office</li><li>Your vehicle</li></ul><p>Leave all food and food scraps in the lunch room.</p></div>
+ </div>
+ <div class="box warn"><h3>Vehicles going into the orchard</h3><p>Make sure there is NO glass and NO china in the vehicle.</p></div>
+ <p>This stops broken glass, china or any other item getting into our fruit.</p>
+ <button class="exp" data-ex="5">Export Scene</button>
+</section>
+
+<section class="scene" id="s6">
+ <div class="num">Scene 6 of 13</div>
+ <h1>Mobile phones</h1>
+ <p>Chislett Farms knows everyone has a mobile phone. We do not ban phones, but you must follow these rules.</p>
+ <div class="grid">
+  <div class="box no"><h3>Not allowed</h3><ul>
+   <li>Earbuds for music or talkback. They reduce your hearing and are a safety risk.</li>
+   <li>Texting in the packing shed. Your eyes must be on moving parts and vehicles.</li>
+   <li>Obscene or inappropriate voice, video, photo or text messages that could be harassment, intimidation or coercion.</li>
+   <li>Using a phone while driving on public roads. This is against the law.</li></ul></div>
+  <div class="box yes"><h3>The rules</h3><ul>
+   <li>Personal calls, texts and emails only at approved breaks, unless it is an emergency.</li>
+   <li>If you must use your phone, go to a safe place first. Distraction causes many accidents.</li></ul></div>
+ </div>
+ <div class="box warn"><h3>If you do not follow these rules</h3><p>Your phone could be taken from you during work hours.</p></div>
+ <button class="exp" data-ex="6">Export Scene</button>
+</section>
+
+<section class="scene" id="s7">
+ <div class="num">Scene 7 of 13</div>
+ <h1>No smoking policy</h1>
+ <p>Smoking is a risk to health and a fire hazard. Chislett Farms wants these risks as low as reasonably possible.</p>
+ <div class="grid">
+  <div class="box no"><h3>Smoking is NOT allowed</h3><ul>
+   <li>In and around the Packing Shed</li><li>In all company vehicles</li><li>In toilets</li><li>In the lunch room</li><li>In offices and workshops</li><li>Using or near power tools</li></ul></div>
+  <div class="box yes"><h3>Smoking IS only allowed in the designated area</h3><ul>
+   <li>Management will show you where it is.</li>
+   <li>It is at least 4 metres from any building entrance.</li>
+   <li>Put out cigarette butts and matches completely. Put them in the right containers.</li>
+   <li>Keep the area clean. If it is not kept clean, it can be closed.</li></ul></div>
+ </div>
+ <div class="big"><p>Zero tolerance. Everyone must follow this policy.</p></div>
+ <p>Remember to wash your hands after smoking or vaping.</p>
+ <p>If you want to quit smoking, Chislett Farms will help you find support.</p>
+ <button class="exp" data-ex="7">Export Scene</button>
+</section>
+
+<section class="scene" id="s8">
+ <div class="num">Scene 8 of 13</div>
+ <h1>Moving around safely</h1>
+ <h2>Speed limits</h2>
+ <div class="signs">
+  <div class="sign"><b>10</b><small>km/h</small></div>
+  <div class="sign ok"><b>25</b><small>km/h</small></div>
+ </div>
+ <div class="grid">
+  <div class="box warn"><h3>10 km/h</h3><p>Around sheds and structures on all farms. The farm is a workplace with many tractors and machinery in use. This is for your safety.</p></div>
+  <div class="box warn"><h3>25 km/h</h3><p>On the farm, only if you have permission to go onto the farm.</p></div>
+ </div>
+ <h2>Parking</h2>
+ <p>Park near the lunch area. DO NOT park in the loading bay.</p>
+ <h2>Forklifts and pallets</h2>
+ <div class="grid">
+  <div class="box no"><h3>DO NOT</h3><ul>
+   <li>Operate a forklift unless you were trained by Jaco and hold a Forklift Licence</li>
+   <li>Jump off pallets, boxes or bins</li></ul></div>
+  <div class="box yes"><h3>ALWAYS</h3><ul>
+   <li>Be aware of moving machinery and vehicles</li>
+   <li>Make eye contact with forklift drivers so they know you are there</li>
+   <li>Give way to forklift drivers</li>
+   <li>Keep your feet away from fruit bins being moved by pallet jacks</li></ul></div>
+ </div>
+ <button class="exp" data-ex="8">Export Scene</button>
+</section>
+
+<section class="scene" id="s9">
+ <div class="num">Scene 9 of 13</div>
+ <h1>Machinery and the packing line</h1>
+ <p>The packing line has many moving parts. Take care every time.</p>
+ <div class="grid">
+  <div class="box yes"><h3>ALWAYS</h3><ul>
+   <li>Make sure you understand the task you have been given. Ask again if unsure.</li>
+   <li>Be aware of moving machinery</li>
+   <li>Stop the machine before you clear a jam or clean it</li>
+   <li>Keep guards in place</li>
+   <li>Tell your supervisor if a guard or emergency stop looks broken</li></ul></div>
+  <div class="box no"><h3>DO NOT</h3><ul>
+   <li>Undertake a task you do not feel comfortable with</li>
+   <li>Perform an unsafe task</li>
+   <li>Reach into moving parts</li>
+   <li>Remove or bypass a guard</li>
+   <li>Use a machine you have not been shown how to use</li></ul></div>
+ </div>
+ <div class="box warn"><h3>Cleaning or repairs</h3><p>The machine must be switched off and made safe before anyone cleans or repairs it. Only trained people do this. Ask your supervisor if you are not sure.</p></div>
+ <button class="exp" data-ex="9">Export Scene</button>
+</section>
+
+<section class="scene" id="s10">
+ <div class="num">Scene 10 of 13</div>
+ <h1>Lifting, cold rooms, chemicals and sanitiser</h1>
+ <div class="grid">
+  <div class="box warn"><h3>Lifting and packing</h3><ul>
+   <li>Bend your knees. Keep your back straight.</li>
+   <li>Do not twist while you lift. Move your feet.</li>
+   <li>Share heavy loads or ask for a trolley or pallet jack.</li>
+   <li>Take breaks and change tasks if you can.</li></ul></div>
+  <div class="box warn"><h3>Cold rooms</h3><ul>
+   <li>Tell someone before you go in.</li>
+   <li>Wear the warm clothes you are given.</li>
+   <li>Know where the door release is.</li>
+   <li>Watch for wet or icy floors.</li></ul></div>
+  <div class="box warn"><h3>Chemicals and sanitiser</h3><ul>
+   <li>Only use a chemical you have been trained to use.</li>
+   <li>Read the label. Use the PPE you are told to use.</li>
+   <li>Never mix chemicals.</li>
+   <li>Never put a chemical in a food or drink container.</li>
+   <li>Tell your supervisor about spills straight away.</li></ul></div>
+ </div>
+ <p>If you are not sure, stop and ask. You will not get in trouble for asking.</p>
+ <button class="exp" data-ex="10">Export Scene</button>
+</section>
+
+<section class="scene" id="s11">
+ <div class="num">Scene 11 of 13</div>
+ <h1>Permits to work</h1>
+ <p>Chislett Farms Pty Ltd wants a safe workplace. High risk work is only done after safety steps are in place.</p>
+ <div class="big"><p>This work can ONLY be done after approval from a Chislett Farms manager or a worker who is able to check the risks.</p></div>
+ <div class="grid">
+  <div class="box warn"><h3>Confined spaces</h3><p>See the Working in Confined Spaces Policy.</p></div>
+  <div class="box warn"><h3>Working at heights</h3><p>See the Working at Heights Policy.</p></div>
+  <div class="box warn"><h3>Hot work</h3><p>See the Hot Work Policy.</p></div>
+  <div class="box warn"><h3>Asbestos or ACM</h3><p>See the Asbestos Policy.</p></div>
+ </div>
+ <ul>
+  <li>For any of this work, you must get a Permit to Work from an authorised manager or worker.</li>
+  <li>The permit must be fully completed and signed by that person.</li>
+ </ul>
+ <div class="big"><p>Work MUST NOT start, carry on or be done without the right Permit to Work.</p></div>
+ <button class="exp" data-ex="11">Export Scene</button>
+</section>
+
+<section class="scene" id="s12">
+ <div class="num">Scene 12 of 13</div>
+ <h1>First aid and reporting</h1>
+ <div class="box warn"><h3>First aid kits</h3><p>First aid kits are kept in the office.</p></div>
+ <h2>Our first aiders</h2>
+ <div class="people">
+  <div class="person">Jaco Van Coller<span>First aider</span></div>
+  <div class="person">Brenton Chislett<span>First aider</span></div>
+  <div class="person">Sue Domaille<span>First aider</span></div>
+ </div>
+ <div class="big"><p>In an emergency call 000. Then tell your supervisor.</p></div>
+ <h2>Tell your supervisor straight away if</h2>
+ <ul>
+  <li>Someone is hurt, or you had a near miss</li>
+  <li>You see glass, plastic, metal or any other object in the fruit or on the line</li>
+  <li>You lose something, like a jewellery piece, a pen or a part of your PPE</li>
+  <li>You have a food safety concern</li>
+ </ul>
+ <div class="box yes"><h3>Confidential matters</h3><p>Safety concerns or complaints can be raised with the HR and Quality Assurance Manager, Gretchen: gretchen@chislettfarms.com.au</p></div>
+ <button class="exp" data-ex="12">Export Scene</button>
+</section>
+
+<section class="scene" id="s13">
+ <div class="num">Scene 13 of 13</div>
+ <h1>Sign off</h1>
+ <p>Tick each box to show you understand. Then open the form and sign with your name and the date.</p>
+ <div class="check" id="chk">
+  <label><input type="checkbox"> I will not come to work sick, tired or under the influence of alcohol or drugs.</label>
+  <label><input type="checkbox"> I will follow the hygiene rules and wash my hands.</label>
+  <label><input type="checkbox"> I will wear closed boots, tie up long hair and remove loose jewellery. I will use my PPE.</label>
+  <label><input type="checkbox"> I will not bring glass, food or bags into the packing shed.</label>
+  <label><input type="checkbox"> I will follow the mobile phone and no smoking rules.</label>
+  <label><input type="checkbox"> I will keep to the speed limits, give way to forklifts and not drive a forklift unless trained and licensed.</label>
+  <label><input type="checkbox"> I will not start high risk work without a Permit to Work.</label>
+  <label><input type="checkbox"> I know where the first aid kits are and who the first aiders are.</label>
+  <label><input type="checkbox"> I will ask if I am not sure about anything.</label>
+ </div>
+ <a class="cta off" id="form" href="#" target="_blank" rel="noopener">Open the sign off form</a>
+ <p id="hint">Tick all the boxes to open the form.</p>
+ <p>In the form, choose Packing Shed as your site.</p>
+ <button class="exp" data-ex="13">Export Scene</button>
+</section>
+
+</main>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="Translation"><div class="in"><button class="x" id="ovx">Close</button><pre id="ovt"></pre></div></div>
+
+<nav class="ctl">
+ <button class="back" id="bk">Back</button>
+ <div class="dots" id="dots"></div>
+ <button id="nx">Next</button>
+</nav>
+
+<script>
+const TOTAL=13;
+const SIGNOFF_FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdoyvuUdxBAGGt3lnxH9q8V9V_dsWL5OxPFIAaSEsMI1BFn1Q/viewform';
+const langNames={vi:'Vietnamese',ms:'Malay',id:'Indonesian',sm:'Samoan'};
+let cur=1,token=0;
+const $=s=>document.querySelector(s);
+const dots=$('#dots');
+for(let i=1;i<=TOTAL;i++){const d=document.createElement('i');d.title='Scene '+i;d.onclick=()=>go(i);dots.appendChild(d)}
+function go(n){
+ cur=Math.max(1,Math.min(TOTAL,n));
+ document.querySelectorAll('.scene').forEach((s,i)=>s.classList.toggle('active',i+1===cur));
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i+1===cur));
+ $('#bar').style.width=(cur/TOTAL*100)+'%';
+ $('#bk').disabled=cur===1;
+ const nx=$('#nx');nx.disabled=cur===TOTAL;nx.textContent=cur===TOTAL?'Done':'Next';
+ closeOv();setLangOn('en');
+ window.scrollTo(0,0);
+}
+$('#bk').onclick=()=>go(cur-1);
+$('#nx').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeOv();
+ else if(e.key==='ArrowRight')go(cur+1);
+ else if(e.key==='ArrowLeft')go(cur-1);
+});
+function setLangOn(l){document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
+function closeOv(){token++;$('#ov').classList.remove('show')}
+$('#ovx').onclick=()=>{closeOv();setLangOn('en')};
+
+function sceneText(n){
+ const el=document.getElementById('s'+n).cloneNode(true);
+ el.querySelectorAll('.exp,svg').forEach(x=>x.remove());
+ el.querySelectorAll('input').forEach(x=>x.remove());
+ return el.innerText||el.textContent;
+}
+function chunkText(t,max){
+ const parts=t.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ const out=[];let c='';
+ for(const p of parts){
+  if((c+'\n'+p).length>max&&c){out.push(c);c=p}else c=c?c+'\n'+p:p;
+ }
+ if(c)out.push(c);
+ return out;
+}
+async function translate(l){
+ if(l==='en'){closeOv();setLangOn('en');return}
+ const my=++token;
+ setLangOn(l);
+ const ov=$('#ov'),out=$('#ovt');
+ out.textContent='Translating...';ov.classList.add('show');
+ const chunks=chunkText(sceneText(cur),900);
+ let res=[];
+ try{
+  for(const c of chunks){
+   const r=await fetch('/.netlify/functions/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:c,lang:l,langName:langNames[l]})});
+   if(my!==token)return;
+   if(!r.ok)throw new Error('Server '+r.status);
+   const d=await r.json();
+   res.push(d.translated||'');
+   out.textContent=res.join('\n\n');
+  }
+ }catch(e){
+  if(my!==token)return;
+  out.textContent='Translation unavailable. Please ask your supervisor, or try again.\n\n'+(res.join('\n\n'));
+ }
+}
+document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>translate(b.dataset.l));
+
+document.querySelectorAll('.exp').forEach(b=>b.onclick=()=>{
+ const n=b.dataset.ex;
+ const t=document.querySelector('#s'+n+' h1').innerText+'\n\n'+sceneText(n);
+ const blob=new Blob([t],{type:'text/plain'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='CF_Packing_Shed_Module_Scene_'+n+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+});
+
+const formA=$('#form'),boxes=[...document.querySelectorAll('#chk input')];
+formA.href=SIGNOFF_FORM_URL;
+function checkAll(){
+ const ok=boxes.every(b=>b.checked);
+ formA.classList.toggle('off',!ok);
+ $('#hint').style.display=ok?'none':'';
+}
+boxes.forEach(b=>b.onchange=checkAll);
+go(1);checkAll();
+</script>
+</body>
+</html>
